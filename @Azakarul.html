@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f513d">
+<title>Azakarul Muslim | أذكار المسلم</title>
+<style>
+:root{--green:#0f513d;--green2:#176b50;--gold:#d8b76a;--cream:#f7f8f3;--ink:#1d2b25;--muted:#66756d;--card:#fff;--line:#e5ebe5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial, sans-serif}
+header{background:linear-gradient(135deg,#0b3d30,#176b50);color:white;padding:25px 18px 32px;text-align:center}
+.brand{font-size:13px;letter-spacing:2px;color:#e6d29d}.logo{font-size:35px;margin:8px 0}.subtitle{color:#e4eee8;font-size:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(14px,calc((100% - 900px)/2));background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{border:0;background:#edf3ee;color:var(--green);padding:10px 14px;border-radius:20px;white-space:nowrap;font-weight:600;cursor:pointer}
+nav button.active{background:var(--green);color:white}
+main{max-width:900px;margin:24px auto;padding:0 15px 40px}
+.welcome{background:#e8f1e9;border:1px solid #d8e6da;border-radius:16px;padding:18px;margin-bottom:18px}
+.welcome h2{margin:0 0 7px;color:var(--green)}.welcome p{margin:0;color:#52645a;line-height:1.6}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 2px 12px}
+.section-title h2{font-size:20px;margin:0;color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #163d2b0a}
+.arabic{font-family:"Times New Roman",serif;font-size:27px;line-height:1.9;text-align:right;direction:rtl;color:#183f30;margin:4px 0 12px}
+.translation{color:#52645a;line-height:1.6;margin:8px 0}.reference{font-size:12px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.count{font-weight:bold;color:var(--green);margin-right:auto}
+button{font:inherit}.count-btn,.reset-btn,.primary{border:0;border-radius:11px;padding:11px 16px;cursor:pointer;font-weight:700}
+.count-btn,.primary{background:var(--green);color:white}.count-btn:active{transform:scale(.97)}
+.reset-btn{background:#edf1ed;color:#53645a}
+.big-count{font-size:54px;color:var(--green);font-weight:700;text-align:center;margin:12px}
+.tasbeeh-box{text-align:center;padding:25px}.tasbeeh-box .arabic{text-align:center}
+select{padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+.hidden{display:none}.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:520px){header{padding-top:20px}.logo{font-size:29px}.arabic{font-size:24px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">DAILY REMEMBRANCE OF ALLAH</div>
+  <div class="logo">أَذْكَارُ الْمُسْلِمِ</div>
+  <h1 style="margin:4px 0 8px;font-size:25px">Azakarul Muslim</h1>
+  <div class="subtitle">Your daily companion for Dhikr and Du'a</div>
+</header>
+<nav aria-label="Main navigation">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="morning">Morning</button>
+  <button data-page="evening">Evening</button>
+  <button data-page="salah">After Salah</button>
+  <button data-page="duas">Duas</button>
+  <button data-page="tasbeeh">Tasbeeh</button>
+</nav>
+<main>
+  <section id="home" class="page">
+    <div class="welcome">
+      <h2>بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</h2>
+      <p>“Surely in the remembrance of Allah do hearts find comfort.” — Qur'an 13:28</p>
+    </div>
+    <div class="section-title"><h2>Welcome</h2></div>
+    <div class="card">
+      <p>Assalamu Alaikum! Welcome to <strong>Azakarul Muslim</strong>. Use this website to read daily authentic remembrances, make Du'a, and keep track of your Tasbeeh.</p>
+      <p class="reference">Choose a section from the menu above to begin.</p>
+    </div>
+    <div class="section-title"><h2>Daily reminders</h2></div>
+    <div class="card"><div class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div><p class="translation">SubhanAllahi wa bihamdihi — Glory and praise be to Allah.</p><span class="reference">A beautiful remembrance to say often.</span></div>
+  </section>
+  <section id="morning" class="page hidden">
+    <div class="section-title"><h2>أذكار الصباح · Morning Adhkar</h2><span class="reference">Read after Fajr</span></div>
+    <div id="morning-list"></div>
+  </section>
+  <section id="evening" class="page hidden">
+    <div class="section-title"><h2>أذكار المساء · Evening Adhkar</h2><span class="reference">Read in the evening</span></div>
+    <div id="evening-list"></div>
+  </section>
+  <section id="salah" class="page hidden">
+    <div class="section-title"><h2>أذكار بعد الصلاة · After Salah</h2></div>
+    <div id="salah-list"></div>
+  </section>
+  <section id="duas" class="page hidden">
+    <div class="section-title"><h2>الأدعية اليومية · Daily Duas</h2></div>
+    <div id="duas-list"></div>
+  </section>
+  <section id="tasbeeh" class="page hidden">
+    <div class="section-title"><h2>المسبحة الإلكترونية · Digital Tasbeeh</h2></div>
+    <div class="card tasbeeh-box">
+      <select id="tasbeeh-choice" aria-label="Choose dhikr">
+        <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ — SubhanAllah</option>
+        <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+        <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+        <option value="أَسْتَغْفِرُ اللَّهَ">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah</option>
+        <option value="لَا إِلَٰهَ إِلَّا اللَّهُ">لَا إِلَٰهَ إِلَّا اللَّهُ — La ilaha illa Allah</option>
+      </select>
+      <div class="arabic" id="tasbeeh-arabic">سُبْحَانَ اللَّهِ</div>
+      <div class="big-count" id="tasbeeh-count">0</div>
+      <button class="count-btn" id="tasbeeh-add" style="font-size:18px;padding:16px 35px">Count +</button>
+      <div style="margin-top:15px"><button class="reset-btn" id="tasbeeh-reset">Reset counter</button></div>
+      <p class="reference">Your count is saved on this device.</p>
+    </div>
+  </section>
+</main>
+<footer>Azakarul Muslim · أذكار المسلم<br>May Allah keep our tongues moist with His remembrance. آمين</footer>
+<script>
+const adhkar = {
+ morning:[
+  {a:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",e:"We have entered the morning and the dominion belongs to Allah. All praise is for Allah. There is no god worthy of worship except Allah alone, without partner.",r:"Morning remembrance",n:1},
+  {a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",e:"Glory and praise be to Allah.",r:"Sahih Muslim 2692",n:100},
+  {a:"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",e:"O Allah, by You we reach the morning, by You we reach the evening, by You we live and die, and to You is the resurrection.",r:"Jami at-Tirmidhi 3391",n:1}
+ ],
+ evening:[
+  {a:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",e:"We have entered the evening and the dominion belongs to Allah. All praise is for Allah. There is no god worthy of worship except Allah alone, without partner.",r:"Evening remembrance",n:1},
+  {a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",e:"Glory and praise be to Allah.",r:"Sahih Muslim 2692",n:100},
+  {a:"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",e:"O Allah, by You we reach the evening, by You we reach the morning, by You we live and die, and to You is the final return.",r:"Jami at-Tirmidhi 3391",n:1}
+ ],
+ salah:[
+  {a:"أَسْتَغْفِرُ اللَّهَ",e:"I ask Allah for forgiveness.",r:"Say three times after the obligatory prayer · Sahih Muslim 591",n:3},
+  {a:"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",e:"O Allah, You are Peace and from You comes peace. Blessed are You, Owner of majesty and honour.",r:"Sahih Muslim 591",n:1},
+  {a:"سُبْحَانَ اللَّهِ",e:"Glory be to Allah.",r:"Say 33 times",n:33},
+  {a:"الْحَمْدُ لِلَّهِ",e:"All praise is for Allah.",r:"Say 33 times",n:33},
+  {a:"اللَّهُ أَكْبَرُ",e:"Allah is the Greatest.",r:"Say 33 times, then complete one hundred with the Tahlil · Sahih Muslim 597",n:33},
+  {a:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",e:"There is no god worthy of worship except Allah alone, with no partner. His is the dominion and His is the praise, and He is over all things capable.",r:"Complete the count to 100 · Sahih Muslim 597",n:1}
+ ],
+ duas:[
+  {a:"رَبِّ زِدْنِي عِلْمًا",e:"My Lord, increase me in knowledge.",r:"Qur'an 20:114",n:1},
+  {a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",e:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",r:"Qur'an 2:201",n:1},
+  {a:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي",e:"O Allah, forgive me, have mercy on me, guide me, grant me well-being, and provide for me.",r:"Sahih Muslim 2697",n:1}
+ ]
+};
+function renderList(key,id){
+ const root=document.getElementById(id);
+ root.innerHTML=adhkar[key].map((item,i)=>`<article class="card">
+ <div class="arabic" lang="ar">${item.a}</div><p class="translation">${item.e}</p>
+ <div class="reference">${item.r} · Recommended repetitions: ${item.n}</div>
+ <div class="actions"><span class="count" id="${key}-count-${i}">0 / ${item.n}</span>
+ <button class="count-btn" data-key="${key}" data-index="${i}">Count +</button>
+ <button class="reset-btn" data-reset="${key}" data-index="${i}">Reset</button></div></article>`).join("");
+}
+Object.entries({morning:"morning-list",evening:"evening-list",salah:"salah-list",duas:"duas-list"}).forEach(([k,v])=>renderList(k,v));
+function getCount(k,i){return Number(localStorage.getItem(`azm-${k}-${i}`)||0)}
+function setCount(k,i,n){localStorage.setItem(`azm-${k}-${i}`,n);document.getElementById(`${k}-count-${i}`).textContent=`${n} / ${adhkar[k][i].n}`}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-key],button[data-reset]");if(!b)return;
+ const k=b.dataset.key||b.dataset.reset,i=Number(b.dataset.index);
+ if(b.dataset.key)setCount(k,i,Math.min(getCount(k,i)+1,adhkar[k][i].n));
+ else setCount(k,i,0);
+});
+Object.keys(adhkar).forEach(k=>adhkar[k].forEach((_,i)=>setCount(k,i,getCount(k,i))));
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===btn));
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==btn.dataset.page));
+ window.scrollTo({top:0,behavior:"smooth"});
+}));
+let tasCount=Number(localStorage.getItem("azm-tasbeeh")||0);
+const countEl=document.getElementById("tasbeeh-count");
+function showTas(){countEl.textContent=tasCount;localStorage.setItem("azm-tasbeeh",tasCount)}
+document.getElementById("tasbeeh-add").addEventListener("click",()=>{tasCount++;showTas()});
+document.getElementById("tasbeeh-reset").addEventListener("click",()=>{tasCount=0;showTas()});
+document.getElementById("tasbeeh-choice").addEventListener("change",e=>document.getElementById("tasbeeh-arabic").textContent=e.target.value);
+showTas();
+</script>
+</body>
+</html>
